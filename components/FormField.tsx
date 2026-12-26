@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
-import { COLORS } from '../src/constants/theme';
+import { Text, TextInput, TextInputProps, View } from 'react-native';
+import { criarEstilos, useTema } from '../src/theme';
 
 type FormFieldProps = TextInputProps & {
   label: string;
@@ -11,13 +11,15 @@ type FormFieldProps = TextInputProps & {
 // Campo de formulário (rótulo + input). Aceita todas as props de um TextInput.
 // Quando recebe `erro`, pinta a borda de vermelho e mostra a mensagem embaixo do campo.
 export function FormField({ label, dica, erro, style, ...inputProps }: FormFieldProps) {
+  const t = useTema();
+  const styles = useStyles();
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
       {dica ? <Text style={styles.dica}>{dica}</Text> : null}
       <TextInput
         style={[styles.input, erro ? styles.inputErro : null, style]}
-        placeholderTextColor={COLORS.accentSecondary}
+        placeholderTextColor={t.cores.textoSuave}
         {...inputProps}
       />
       {erro ? <Text style={styles.erro}>{erro}</Text> : null}
@@ -25,19 +27,19 @@ export function FormField({ label, dica, erro, style, ...inputProps }: FormField
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   container: { marginTop: 12 },
-  label: { fontSize: 14, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 4 },
-  dica: { fontSize: 12, color: COLORS.accentSecondary, marginBottom: 4 },
+  label: { fontSize: 14, fontWeight: 'bold', color: t.cores.texto, marginBottom: 4 },
+  dica: { fontSize: 12, color: t.cores.textoSuave, marginBottom: 4 },
   input: {
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
     borderRadius: 8,
     padding: 10,
     fontSize: 16,
-    color: COLORS.textPrimary,
+    color: t.cores.texto,
   },
-  inputErro: { borderColor: COLORS.danger, borderWidth: 1.5 },
-  erro: { color: COLORS.danger, fontSize: 13, marginTop: 4 },
-});
+  inputErro: { borderColor: t.cores.perigo, borderWidth: 1.5 },
+  erro: { color: t.cores.perigo, fontSize: 13, marginTop: 4 },
+}));

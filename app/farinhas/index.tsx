@@ -1,14 +1,15 @@
 import React, { useCallback, useState } from 'react';
-import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { COLORS } from '../../src/constants/theme';
 import { deleteFarinha, FarinhaComUso, getFarinhas } from '../../src/services/db';
 import { FarinhaCard } from '../../components/FarinhaCard';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { ConfirmarModal } from '../../components/ConfirmarModal';
+import { criarEstilos } from '../../src/theme';
 
 // Despensa de Farinhas: lista, abre o cadastro/edição e exclui (só se nenhuma fornada usar a farinha).
 export default function ListaFarinhasScreen() {
+  const styles = useStyles();
   const [farinhas, setFarinhas] = useState<FarinhaComUso[]>([]);
   const [paraExcluir, setParaExcluir] = useState<FarinhaComUso | null>(null);
 
@@ -73,10 +74,10 @@ export default function ListaFarinhasScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const useStyles = criarEstilos((t) => ({
+  container: { flex: 1, backgroundColor: t.cores.fundo },
   lista: { padding: 16, paddingBottom: 100 },
-  resumo: { color: COLORS.accentSecondary, marginBottom: 12 },
-  vazio: { color: COLORS.accentSecondary, textAlign: 'center', marginTop: 40 },
+  resumo: { color: t.cores.textoSuave, marginBottom: 12 },
+  vazio: { color: t.cores.textoSuave, textAlign: 'center', marginTop: 40 },
   rodape: { position: 'absolute', left: 16, right: 16, bottom: 20 },
-});
+}));

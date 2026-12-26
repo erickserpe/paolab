@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { COLORS } from '../../../src/constants/theme';
 import { ExperimentoInput } from '../../../src/types/bread';
 import { getExperimentoById, updateExperimento } from '../../../src/services/db';
 import { ExperimentoForm } from '../../../components/ExperimentoForm';
+import { criarEstilos, useTema } from '../../../src/theme';
 
 // Edição de uma fornada: carrega o registro e reaproveita o mesmo formulário do cadastro.
 export default function EditarExperimentoScreen() {
+  const t = useTema();
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [inicial, setInicial] = useState<ExperimentoInput | null>(null);
 
@@ -25,7 +27,7 @@ export default function EditarExperimentoScreen() {
   if (!inicial) {
     return (
       <View style={styles.centro}>
-        <ActivityIndicator color={COLORS.buttonPrimary} size="large" />
+        <ActivityIndicator color={t.cores.primaria} size="large" />
       </View>
     );
   }
@@ -38,6 +40,6 @@ export default function EditarExperimentoScreen() {
   return <ExperimentoForm inicial={inicial} textoBotao="Salvar Alterações" onSalvar={salvar} />;
 }
 
-const styles = StyleSheet.create({
-  centro: { flex: 1, backgroundColor: COLORS.background, justifyContent: 'center', alignItems: 'center' },
-});
+const useStyles = criarEstilos((t) => ({
+  centro: { flex: 1, backgroundColor: t.cores.fundo, justifyContent: 'center', alignItems: 'center' },
+}));

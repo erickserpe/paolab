@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../src/constants/theme';
 import { Farinha } from '../src/types/bread';
+import { criarEstilos, useTema } from '../src/theme';
 
 type FarinhaCardProps = {
   farinha: Farinha;
@@ -13,13 +13,15 @@ type FarinhaCardProps = {
 
 // Cartão de uma farinha na despensa: nome, marca, % de proteína e quantas fornadas a usam.
 export function FarinhaCard({ farinha, totalFornadas, onPress, onExcluir }: FarinhaCardProps) {
+  const t = useTema();
+  const styles = useStyles();
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressionado]}>
       <View style={styles.topo}>
         <Text style={styles.marca}>{farinha.marca}</Text>
         {onExcluir ? (
           <Pressable onPress={onExcluir} hitSlop={10} accessibilityLabel={`Excluir ${farinha.nome}`}>
-            <Ionicons name="trash-outline" size={20} color={COLORS.danger} />
+            <Ionicons name="trash-outline" size={20} color={t.cores.perigo} />
           </Pressable>
         ) : null}
       </View>
@@ -39,22 +41,22 @@ export function FarinhaCard({ farinha, totalFornadas, onPress, onExcluir }: Fari
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   card: {
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     borderRadius: 10,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
   },
   pressionado: { opacity: 0.7 },
   topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  marca: { fontSize: 12, color: COLORS.accentSecondary, textTransform: 'uppercase', fontWeight: 'bold' },
-  nome: { fontSize: 20, fontFamily: FONTS.titulo, color: COLORS.textPrimary, marginVertical: 6 },
+  marca: { fontSize: 12, color: t.cores.textoSuave, textTransform: 'uppercase', fontWeight: 'bold' },
+  nome: { fontSize: 20, fontFamily: t.fontes.titulo, color: t.cores.texto, marginVertical: 6 },
   linha: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  selo: { backgroundColor: COLORS.weatherLight, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  seloTexto: { color: COLORS.weather, fontFamily: FONTS.monoForte, fontSize: 13 },
-  uso: { color: COLORS.accentSecondary, fontSize: 13 },
-  obs: { color: COLORS.textPrimary, fontSize: 14, marginTop: 8 },
-});
+  selo: { backgroundColor: t.cores.climaSuave, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
+  seloTexto: { color: t.cores.clima, fontFamily: t.fontes.monoForte, fontSize: 13 },
+  uso: { color: t.cores.textoSuave, fontSize: 13 },
+  obs: { color: t.cores.texto, fontSize: 14, marginTop: 8 },
+}));

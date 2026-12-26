@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../src/constants/theme';
 import { Experimento } from '../src/types/bread';
+import { criarEstilos, useTema } from '../src/theme';
 
 type ExperimentoCardProps = {
   experimento: Experimento;
@@ -13,9 +13,9 @@ type ExperimentoCardProps = {
 // Cartão de uma fornada na lista. Toque abre os detalhes; a estrela só alterna favorito se
 // `onToggleFavorito` for informado (no Painel ela é apenas informativa).
 export function ExperimentoCard({ experimento, onPress, onToggleFavorito }: ExperimentoCardProps) {
-  const estrela = (
-    <Ionicons name={experimento.favorito ? 'star' : 'star-outline'} size={22} color={COLORS.starRating} />
-  );
+  const t = useTema();
+  const styles = useStyles();
+  const estrela = <Ionicons name={experimento.favorito ? 'star' : 'star-outline'} size={22} color={t.cores.estrela} />;
 
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressionado]}>
@@ -38,19 +38,19 @@ export function ExperimentoCard({ experimento, onPress, onToggleFavorito }: Expe
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   card: {
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     borderRadius: 8,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
   },
   pressionado: { opacity: 0.7 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  categoria: { fontSize: 12, fontWeight: 'bold', color: COLORS.accentSecondary, textTransform: 'uppercase' },
-  titulo: { fontSize: 20, fontFamily: FONTS.titulo, color: COLORS.textPrimary, marginVertical: 4 },
-  detalhes: { fontSize: 13, fontFamily: FONTS.mono, color: COLORS.textPrimary },
-  nota: { fontSize: 14, fontWeight: 'bold', color: COLORS.starRating, marginTop: 6 },
-});
+  categoria: { fontSize: 12, fontWeight: 'bold', color: t.cores.textoSuave, textTransform: 'uppercase' },
+  titulo: { fontSize: 20, fontFamily: t.fontes.titulo, color: t.cores.texto, marginVertical: 4 },
+  detalhes: { fontSize: 13, fontFamily: t.fontes.mono, color: t.cores.texto },
+  nota: { fontSize: 14, fontWeight: 'bold', color: t.cores.estrela, marginTop: 6 },
+}));

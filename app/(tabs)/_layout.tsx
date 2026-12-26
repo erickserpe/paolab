@@ -1,20 +1,21 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../../src/constants/theme';
+import { useTema } from '../../src/theme';
 
 // Layout das abas. O `title` de cada tela define o título do header e o rótulo da aba.
 export default function TabsLayout() {
+  const t = useTema();
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: COLORS.background },
-        headerTintColor: COLORS.textPrimary,
-        headerTitleStyle: { fontFamily: FONTS.titulo, fontSize: 22 },
+        headerStyle: { backgroundColor: t.cores.fundo },
+        headerTintColor: t.cores.texto,
+        headerTitleStyle: { fontFamily: t.fontes.titulo, fontSize: 22 },
         headerShadowVisible: false,
-        tabBarActiveTintColor: COLORS.buttonPrimary,
-        tabBarInactiveTintColor: COLORS.accentSecondary,
-        tabBarStyle: { backgroundColor: COLORS.cardBackground, borderTopColor: COLORS.border },
+        tabBarActiveTintColor: t.cores.primaria,
+        tabBarInactiveTintColor: t.cores.textoSuave,
+        tabBarStyle: { backgroundColor: t.cores.superficie, borderTopColor: t.cores.borda },
       }}
     >
       <Tabs.Screen

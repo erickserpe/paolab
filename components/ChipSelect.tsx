@@ -1,6 +1,6 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { COLORS } from '../src/constants/theme';
+import { Pressable, ScrollView, Text } from 'react-native';
+import { criarEstilos } from '../src/theme';
 
 export type OpcaoChip<T> = { valor: T; rotulo: string };
 
@@ -13,6 +13,7 @@ type ChipSelectProps<T> = {
 // Linha rolável de "chips" para escolher uma opção (categoria do pão, farinha base...).
 // É genérico: funciona com valores de qualquer tipo (texto, número).
 export function ChipSelect<T>({ opcoes, selecionado, onSelecionar }: ChipSelectProps<T>) {
+  const styles = useStyles();
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.linha}>
       {opcoes.map((opcao) => {
@@ -31,17 +32,17 @@ export function ChipSelect<T>({ opcoes, selecionado, onSelecionar }: ChipSelectP
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   linha: { gap: 8, paddingVertical: 4 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.cardBackground,
+    borderColor: t.cores.borda,
+    backgroundColor: t.cores.superficie,
   },
-  chipAtivo: { backgroundColor: COLORS.buttonPrimary, borderColor: COLORS.buttonPrimary },
-  texto: { color: COLORS.textPrimary, fontSize: 14 },
-  textoAtivo: { color: '#FFF', fontWeight: 'bold' },
-});
+  chipAtivo: { backgroundColor: t.cores.primaria, borderColor: t.cores.primaria },
+  texto: { color: t.cores.texto, fontSize: 14 },
+  textoAtivo: { color: t.cores.textoSobrePrimaria, fontWeight: 'bold' },
+}));

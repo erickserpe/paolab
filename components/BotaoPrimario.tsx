@@ -1,6 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { COLORS } from '../src/constants/theme';
+import { Pressable, Text } from 'react-native';
+import { criarEstilos } from '../src/theme';
 
 type Variante = 'primario' | 'secundario' | 'perigo';
 
@@ -14,6 +14,7 @@ type BotaoPrimarioProps = {
 // Botão de ação do app. `primario` = marrom "crosta" (padrão), `secundario` = contorno,
 // `perigo` = vermelho para ações destrutivas (ex.: excluir).
 export function BotaoPrimario({ titulo, onPress, desabilitado = false, variante = 'primario' }: BotaoPrimarioProps) {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -25,12 +26,12 @@ export function BotaoPrimario({ titulo, onPress, desabilitado = false, variante 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   botao: { borderRadius: 8, padding: 14, alignItems: 'center', borderWidth: 1.5 },
-  primario: { backgroundColor: COLORS.buttonPrimary, borderColor: COLORS.buttonPrimary },
-  secundario: { backgroundColor: COLORS.cardBackground, borderColor: COLORS.buttonPrimary },
-  perigo: { backgroundColor: COLORS.danger, borderColor: COLORS.danger },
+  primario: { backgroundColor: t.cores.primaria, borderColor: t.cores.primaria },
+  secundario: { backgroundColor: t.cores.superficie, borderColor: t.cores.primaria },
+  perigo: { backgroundColor: t.cores.perigo, borderColor: t.cores.perigo },
   opaco: { opacity: 0.6 },
-  texto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
-  textoSecundario: { color: COLORS.buttonPrimary },
-});
+  texto: { color: t.cores.textoSobrePrimaria, fontSize: 16, fontWeight: 'bold' },
+  textoSecundario: { color: t.cores.primaria },
+}));
