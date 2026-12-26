@@ -117,10 +117,19 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
           <Text style={styles.climaCarregandoTexto}>Lendo o clima da bancada...</Text>
         </View>
       ) : (
-        <ClimaCard titulo={inicial ? 'Clima registrado na fornada' : 'Microclima da bancada (será salvo)'} clima={clima} />
+        <ClimaCard
+          titulo={inicial ? 'Clima registrado na fornada' : 'Microclima da bancada (será salvo)'}
+          clima={clima}
+        />
       )}
 
-      <FormField label="Nome da Fornada *" value={nome} onChangeText={setNome} placeholder="Ex: Sourdough Rústico Campo" erro={erros.nome} />
+      <FormField
+        label="Nome da Fornada *"
+        value={nome}
+        onChangeText={setNome}
+        placeholder="Ex: Sourdough Rústico Campo"
+        erro={erros.nome}
+      />
 
       <Text style={styles.secao}>Categoria do Pão</Text>
       <ChipSelect
@@ -142,25 +151,52 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
           onSelecionar={setFarinhaId}
         />
       ) : (
-        <Text style={styles.aviso}>Nenhuma farinha na despensa. Toque em "gerenciar farinhas" para cadastrar.</Text>
+        <Text style={styles.aviso}>Nenhuma farinha na despensa. Toque em {'"gerenciar farinhas"'} para cadastrar.</Text>
       )}
       {erros.farinha ? <Text style={styles.erro}>{erros.farinha}</Text> : null}
 
       <Text style={[styles.secao, styles.secaoTopo]}>Métricas Técnicas</Text>
       <View style={styles.duasColunas}>
         <View style={styles.coluna}>
-          <FormField label="Farinha (g)" value={farinhaG} onChangeText={setFarinhaG} keyboardType="numeric" erro={erros.farinhaG} />
+          <FormField
+            label="Farinha (g)"
+            value={farinhaG}
+            onChangeText={setFarinhaG}
+            keyboardType="numeric"
+            erro={erros.farinhaG}
+          />
         </View>
         <View style={styles.coluna}>
-          <FormField label="Hidratação (%)" dica="50% a 100%" value={hidratacao} onChangeText={setHidratacao} keyboardType="numeric" erro={erros.hidratacao} />
+          <FormField
+            label="Hidratação (%)"
+            dica="50% a 100%"
+            value={hidratacao}
+            onChangeText={setHidratacao}
+            keyboardType="numeric"
+            erro={erros.hidratacao}
+          />
         </View>
       </View>
       <View style={styles.duasColunas}>
         <View style={styles.coluna}>
-          <FormField label="Fermentação (h)" dica="1h a 96h" value={fermentacao} onChangeText={setFermentacao} keyboardType="decimal-pad" erro={erros.fermentacao} />
+          <FormField
+            label="Fermentação (h)"
+            dica="1h a 96h"
+            value={fermentacao}
+            onChangeText={setFermentacao}
+            keyboardType="decimal-pad"
+            erro={erros.fermentacao}
+          />
         </View>
         <View style={styles.coluna}>
-          <FormField label="Levain (%)" dica="0% a 50%" value={levain} onChangeText={setLevain} keyboardType="decimal-pad" erro={erros.levain} />
+          <FormField
+            label="Levain (%)"
+            dica="0% a 50%"
+            value={levain}
+            onChangeText={setLevain}
+            keyboardType="decimal-pad"
+            erro={erros.levain}
+          />
         </View>
       </View>
 

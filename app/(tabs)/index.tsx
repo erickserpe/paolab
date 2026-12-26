@@ -38,7 +38,10 @@ export default function PainelScreen() {
   // Favorito mais bem avaliado (empate: o mais recente, que já vem primeiro na lista)
   const destaque = experimentos
     .filter((e) => e.favorito)
-    .reduce<Experimento | null>((melhor, e) => (!melhor || e.avaliacao.geral > melhor.avaliacao.geral ? e : melhor), null);
+    .reduce<Experimento | null>(
+      (melhor, e) => (!melhor || e.avaliacao.geral > melhor.avaliacao.geral ? e : melhor),
+      null,
+    );
 
   return (
     <ScrollView

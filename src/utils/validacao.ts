@@ -7,9 +7,16 @@ export function lerNumero(texto: string): number {
 }
 
 // Valida se o valor está dentro da faixa; devolve a mensagem de erro ou undefined.
-export function validarFaixa(valor: number, min: number, max: number, nomeCampo: string, unidade = ''): string | undefined {
+export function validarFaixa(
+  valor: number,
+  min: number,
+  max: number,
+  nomeCampo: string,
+  unidade = '',
+): string | undefined {
   if (Number.isNaN(valor)) return `Informe ${nomeCampo}.`;
-  if (valor < min || valor > max) return `${capitalizar(nomeCampo)} deve ficar entre ${min}${unidade} e ${max}${unidade}.`;
+  if (valor < min || valor > max)
+    return `${capitalizar(nomeCampo)} deve ficar entre ${min}${unidade} e ${max}${unidade}.`;
   return undefined;
 }
 

@@ -63,7 +63,8 @@ export default function DetalhesExperimentoScreen() {
       </Text>
       <Text style={styles.titulo}>{experimento.nome}</Text>
       <Text style={styles.subtitulo}>
-        {experimento.data} · {farinha ? `${farinha.nome} ${farinha.marca} (${farinha.proteina_pct}% prot.)` : 'Farinha não informada'}
+        {experimento.data} ·{' '}
+        {farinha ? `${farinha.nome} ${farinha.marca} (${farinha.proteina_pct}% prot.)` : 'Farinha não informada'}
       </Text>
 
       <View style={styles.linha}>

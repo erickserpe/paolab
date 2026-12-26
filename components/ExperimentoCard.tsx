@@ -14,11 +14,7 @@ type ExperimentoCardProps = {
 // `onToggleFavorito` for informado (no Painel ela é apenas informativa).
 export function ExperimentoCard({ experimento, onPress, onToggleFavorito }: ExperimentoCardProps) {
   const estrela = (
-    <Ionicons
-      name={experimento.favorito ? 'star' : 'star-outline'}
-      size={22}
-      color={COLORS.starRating}
-    />
+    <Ionicons name={experimento.favorito ? 'star' : 'star-outline'} size={22} color={COLORS.starRating} />
   );
 
   return (
