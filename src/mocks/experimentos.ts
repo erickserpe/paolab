@@ -5,7 +5,12 @@ import { ExperimentoInput } from '../types/bread';
 export const SEED_MOCKS = true;
 
 export const FARINHAS_MOCK = [
-  { nome: 'Manitoba', marca: 'Dalla Giovanna', proteina_pct: 14, observacoes: 'Alta força, ótima para fermentação longa' },
+  {
+    nome: 'Manitoba',
+    marca: 'Dalla Giovanna',
+    proteina_pct: 14,
+    observacoes: 'Alta força, ótima para fermentação longa',
+  },
   { nome: 'T65', marca: 'Moinho Francês', proteina_pct: 12.5, observacoes: 'Ideal para baguetes' },
   { nome: 'Integral Orgânica', marca: 'Moinho Local', proteina_pct: 13, observacoes: null },
 ];

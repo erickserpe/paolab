@@ -6,14 +6,14 @@ O PaoLab 2.0 é o mesmo diário de fornadas, reconstruído como produto: receita
 
 ## Decisões em aberto
 
-| Decisão | Situação |
-| --- | --- |
-| Onde fica a v2 | ✅ Decidido: repositório novo, `paolab`. O `pao-lab-mobile` fica congelado como a entrega da disciplina |
-| Plataformas | ✅ Decidido: só Android |
-| Distribuição | ✅ Decidido: fora da Google Play, com o APK num site próprio (ver “Sobre a distribuição”) |
-| Backend da nuvem | Em aberto. Recomendação: Supabase, com Postgres (o mesmo SQL que você já estuda), login pronto e regras de acesso no banco |
-| Quando começar | Em aberto. Recomendação: fase 0 em março, depois do plano de estudos; os módulos 4 (back-end) e 5 (React Native) preparam as fases 1 e 3 |
-| Como trabalhamos | Em aberto. Recomendação: você escreve, com eu explicando e revisando os PRs, no espírito do “IA é professora, não cola” |
+| Decisão          | Situação                                                                                                                                 |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Onde fica a v2   | ✅ Decidido: repositório novo, `paolab`. O `pao-lab-mobile` fica congelado como a entrega da disciplina                                  |
+| Plataformas      | ✅ Decidido: só Android                                                                                                                  |
+| Distribuição     | ✅ Decidido: fora da Google Play, com o APK num site próprio (ver “Sobre a distribuição”)                                                |
+| Backend da nuvem | Em aberto. Recomendação: Supabase, com Postgres (o mesmo SQL que você já estuda), login pronto e regras de acesso no banco               |
+| Quando começar   | Em aberto. Recomendação: fase 0 em março, depois do plano de estudos; os módulos 4 (back-end) e 5 (React Native) preparam as fases 1 e 3 |
+| Como trabalhamos | Em aberto. Recomendação: você escreve, com eu explicando e revisando os PRs, no espírito do “IA é professora, não cola”                  |
 
 ## Separar a v1 acadêmica da v2
 
@@ -48,23 +48,23 @@ git push -u origin main --tags
 
 A maior mudança em relação à v1 é separar **receita** (o modelo, em porcentagem de padeiro) de **fornada** (uma execução real da receita, com horários, clima, fotos e avaliação). Na v1, cada fornada era uma receita escrita do zero.
 
-| Funcionalidade | O que faz | Prioridade |
-| --- | --- | --- |
-| Receitas | Ingredientes em porcentagem de padeiro; uma fornada nasce de uma receita | Essencial |
-| Calculadora de padeiro | Escala a receita pelo peso final ou pelo número de pães; calcula a hidratação total contando o levain | Essencial |
-| Fornadas com etapas | Registro dos horários reais de autólise, mistura, dobras, fermentação, modelagem e forno | Essencial |
-| Timers e lembretes | Notificação na hora da próxima dobra ou do fim da fermentação, mesmo com o app fechado | Essencial |
-| Fotos | Fotos do miolo e da crosta em cada fornada | Essencial |
-| Despensa | Farinhas e outros ingredientes, com marca e proteína | Essencial |
-| Clima pela localização | O clima automático da v1, mas do lugar onde o usuário está, e não de Guarapuava fixo | Essencial |
-| Primeiro uso | Apresentação do app, estados vazios que ensinam e uma receita de exemplo | Essencial |
-| Configurações | Unidades (g/oz, °C/°F), tema claro e escuro, notificações, sobre e privacidade | Essencial |
-| Fermento natural | Registro das alimentações do levain e de quando ele dobrou | Importante |
-| Gráficos e comparação | Evolução das notas e comparação de duas fornadas lado a lado | Importante |
-| Compartilhar receita | Exportar como imagem ou PDF para mandar a alguém | Importante |
-| Conta e backup | Login opcional; os dados vão para a nuvem e voltam num celular novo | Importante |
-| Sugestão de hidratação | Ajuste sugerido de acordo com a temperatura e a umidade do dia | Depois |
-| iOS, inglês e widget | Novas plataformas e idiomas | Depois |
+| Funcionalidade         | O que faz                                                                                             | Prioridade |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ---------- |
+| Receitas               | Ingredientes em porcentagem de padeiro; uma fornada nasce de uma receita                              | Essencial  |
+| Calculadora de padeiro | Escala a receita pelo peso final ou pelo número de pães; calcula a hidratação total contando o levain | Essencial  |
+| Fornadas com etapas    | Registro dos horários reais de autólise, mistura, dobras, fermentação, modelagem e forno              | Essencial  |
+| Timers e lembretes     | Notificação na hora da próxima dobra ou do fim da fermentação, mesmo com o app fechado                | Essencial  |
+| Fotos                  | Fotos do miolo e da crosta em cada fornada                                                            | Essencial  |
+| Despensa               | Farinhas e outros ingredientes, com marca e proteína                                                  | Essencial  |
+| Clima pela localização | O clima automático da v1, mas do lugar onde o usuário está, e não de Guarapuava fixo                  | Essencial  |
+| Primeiro uso           | Apresentação do app, estados vazios que ensinam e uma receita de exemplo                              | Essencial  |
+| Configurações          | Unidades (g/oz, °C/°F), tema claro e escuro, notificações, sobre e privacidade                        | Essencial  |
+| Fermento natural       | Registro das alimentações do levain e de quando ele dobrou                                            | Importante |
+| Gráficos e comparação  | Evolução das notas e comparação de duas fornadas lado a lado                                          | Importante |
+| Compartilhar receita   | Exportar como imagem ou PDF para mandar a alguém                                                      | Importante |
+| Conta e backup         | Login opcional; os dados vão para a nuvem e voltam num celular novo                                   | Importante |
+| Sugestão de hidratação | Ajuste sugerido de acordo com a temperatura e a umidade do dia                                        | Depois     |
+| iOS, inglês e widget   | Novas plataformas e idiomas                                                                           | Depois     |
 
 O app continua funcionando 100% offline. A conta é opcional: quem não quiser criar uma usa tudo no próprio celular, como na v1.
 
@@ -72,20 +72,20 @@ O app continua funcionando 100% offline. A conta é opcional: quem não quiser c
 
 A base continua a mesma (Expo, Expo Router, TypeScript e SQLite). O que muda é trocar as partes feitas “na mão” por ferramentas que um app profissional usa, e desenhar o banco já pensando na nuvem.
 
-| Camada | Escolha | Por quê |
-| --- | --- | --- |
-| App | Expo (SDK atual), Expo Router, TypeScript em modo `strict` | Já é a base da v1; o modo estrito pega erros antes de rodar |
-| Visual | Design system próprio: cores, tipografia e espaçamentos centralizados, componentes base, tema claro e escuro | As telas param de repetir estilos, e o tema escuro vira uma troca de cores |
-| Banco local | `expo-sqlite` com **Drizzle ORM** e migrações versionadas | Substitui o SQL escrito à mão e o `CREATE TABLE IF NOT EXISTS`; mudar o banco não apaga os dados de quem já usa |
-| Formulários | `react-hook-form` com **zod** | As regras de validação ficam num lugar só e servem também para o backend |
-| Estado e dados | TanStack Query para os dados e Zustand para as preferências | Cache, recarregamento e telas atualizadas sem `useFocusEffect` em todo lugar |
-| Nuvem (fase 3) | **Supabase**: Postgres, login, armazenamento de fotos e regras de acesso por usuário | Um serviço só, com plano gratuito, e SQL de verdade |
-| Sincronização | Offline primeiro: o app grava no SQLite e envia as mudanças quando tiver internet | O app nunca trava esperando a rede |
-| Notificações | `expo-notifications` (notificações locais) | Timers das etapas sem precisar de servidor |
-| Fotos | `expo-image-picker`, `expo-image` e `expo-file-system` | Tira ou escolhe a foto, guarda no aparelho e mostra rápido |
-| Localização | `expo-location`, com localização aproximada | Clima do lugar certo pedindo o mínimo de permissão |
-| Erros em produção (fase 5) | Sentry | Saber quando o app quebra no celular de alguém |
-| Builds e atualizações | EAS Build e EAS Update, com canais `preview` e `production` | APK de teste, versão da loja e correções sem passar pela loja |
+| Camada                     | Escolha                                                                                                      | Por quê                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| App                        | Expo (SDK atual), Expo Router, TypeScript em modo `strict`                                                   | Já é a base da v1; o modo estrito pega erros antes de rodar                                                     |
+| Visual                     | Design system próprio: cores, tipografia e espaçamentos centralizados, componentes base, tema claro e escuro | As telas param de repetir estilos, e o tema escuro vira uma troca de cores                                      |
+| Banco local                | `expo-sqlite` com **Drizzle ORM** e migrações versionadas                                                    | Substitui o SQL escrito à mão e o `CREATE TABLE IF NOT EXISTS`; mudar o banco não apaga os dados de quem já usa |
+| Formulários                | `react-hook-form` com **zod**                                                                                | As regras de validação ficam num lugar só e servem também para o backend                                        |
+| Estado e dados             | TanStack Query para os dados e Zustand para as preferências                                                  | Cache, recarregamento e telas atualizadas sem `useFocusEffect` em todo lugar                                    |
+| Nuvem (fase 3)             | **Supabase**: Postgres, login, armazenamento de fotos e regras de acesso por usuário                         | Um serviço só, com plano gratuito, e SQL de verdade                                                             |
+| Sincronização              | Offline primeiro: o app grava no SQLite e envia as mudanças quando tiver internet                            | O app nunca trava esperando a rede                                                                              |
+| Notificações               | `expo-notifications` (notificações locais)                                                                   | Timers das etapas sem precisar de servidor                                                                      |
+| Fotos                      | `expo-image-picker`, `expo-image` e `expo-file-system`                                                       | Tira ou escolhe a foto, guarda no aparelho e mostra rápido                                                      |
+| Localização                | `expo-location`, com localização aproximada                                                                  | Clima do lugar certo pedindo o mínimo de permissão                                                              |
+| Erros em produção (fase 5) | Sentry                                                                                                       | Saber quando o app quebra no celular de alguém                                                                  |
+| Builds e atualizações      | EAS Build e EAS Update, com canais `preview` e `production`                                                  | APK de teste, versão da loja e correções sem passar pela loja                                                   |
 
 ### Banco da v2
 
@@ -110,14 +110,14 @@ Na v2, cada PR passa por verificações automáticas antes do merge, e cada vers
 
 São 6 fases, uma depois da outra, num total de 15 a 18 semanas a partir de março. As durações supõem umas 10 a 12 horas por semana. Cada fase termina com uma versão que dá para instalar e um critério claro de pronto.
 
-| Fase | Duração | O que entra | Pronto quando |
-| --- | --- | --- | --- |
-| 0 · Fundação | 2 semanas | Repositório novo, ESLint/Prettier, CI, design system base com tema escuro, Drizzle com o banco novo em UUID, telas atuais migradas, conta no Android Developer Console | O app atual roda sobre a nova base e o CI está verde em todo PR |
-| 1 · Núcleo | 4 semanas | Receitas e calculadora de padeiro, fornadas com etapas, despensa de ingredientes, fotos, clima pela localização | Você faz uma fornada real do início ao fim usando só o app |
-| 2 · Experiência | 3 semanas | Timers e notificações, primeiro uso, configurações, gráficos e comparação, fermento natural, compartilhar receita, revisão de acessibilidade | Três pessoas usam por uma semana sem precisar de explicação (`2.0.0-alpha`) |
-| 3 · Conta e nuvem | 3 a 4 semanas | Supabase, login opcional (e-mail e Google), backup e sincronização, fotos na nuvem, excluir conta | Trocar de celular sem perder nenhuma fornada |
-| 4 · Segurança e privacidade | 2 semanas | Tudo da seção de segurança | A checklist de segurança está toda marcada |
-| 5 · Lançamento | 2 semanas | Verificação de desenvolvedor e registro do pacote, site de download, aviso de nova versão dentro do app, Sentry, versão `2.0.0` | Uma pessoa de fora baixa pelo site e instala sem precisar de ajuda |
+| Fase                        | Duração       | O que entra                                                                                                                                                            | Pronto quando                                                               |
+| --------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 0 · Fundação                | 2 semanas     | Repositório novo, ESLint/Prettier, CI, design system base com tema escuro, Drizzle com o banco novo em UUID, telas atuais migradas, conta no Android Developer Console | O app atual roda sobre a nova base e o CI está verde em todo PR             |
+| 1 · Núcleo                  | 4 semanas     | Receitas e calculadora de padeiro, fornadas com etapas, despensa de ingredientes, fotos, clima pela localização                                                        | Você faz uma fornada real do início ao fim usando só o app                  |
+| 2 · Experiência             | 3 semanas     | Timers e notificações, primeiro uso, configurações, gráficos e comparação, fermento natural, compartilhar receita, revisão de acessibilidade                           | Três pessoas usam por uma semana sem precisar de explicação (`2.0.0-alpha`) |
+| 3 · Conta e nuvem           | 3 a 4 semanas | Supabase, login opcional (e-mail e Google), backup e sincronização, fotos na nuvem, excluir conta                                                                      | Trocar de celular sem perder nenhuma fornada                                |
+| 4 · Segurança e privacidade | 2 semanas     | Tudo da seção de segurança                                                                                                                                             | A checklist de segurança está toda marcada                                  |
+| 5 · Lançamento              | 2 semanas     | Verificação de desenvolvedor e registro do pacote, site de download, aviso de nova versão dentro do app, Sentry, versão `2.0.0`                                        | Uma pessoa de fora baixa pelo site e instala sem precisar de ajuda          |
 
 ### Sobre a distribuição fora da Google Play
 

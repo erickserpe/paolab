@@ -17,12 +17,7 @@ export function Estrelas({ nota, total = 5, tamanho = 16, onChange }: EstrelasPr
     <View style={styles.linha}>
       {Array.from({ length: total }, (_, i) => {
         const estrela = (
-          <Ionicons
-            key={i}
-            name={i < nota ? 'star' : 'star-outline'}
-            size={tamanho}
-            color={COLORS.starRating}
-          />
+          <Ionicons key={i} name={i < nota ? 'star' : 'star-outline'} size={tamanho} color={COLORS.starRating} />
         );
         if (!onChange) return estrela;
         return (

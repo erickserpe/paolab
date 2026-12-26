@@ -125,7 +125,13 @@ const styles = StyleSheet.create({
   buscaInput: { flex: 1, paddingVertical: 10, fontSize: 15, color: COLORS.textPrimary },
   semResultado: { color: COLORS.accentSecondary, textAlign: 'center', marginTop: 24 },
   vazio: { justifyContent: 'center', alignItems: 'center', padding: 24 },
-  tituloVazio: { fontFamily: FONTS.titulo, fontSize: 22, color: COLORS.textPrimary, textAlign: 'center', marginTop: 12 },
+  tituloVazio: {
+    fontFamily: FONTS.titulo,
+    fontSize: 22,
+    color: COLORS.textPrimary,
+    textAlign: 'center',
+    marginTop: 12,
+  },
   textoVazio: { color: COLORS.accentSecondary, fontSize: 15, textAlign: 'center', marginTop: 8 },
   botaoVazio: { alignSelf: 'stretch', marginTop: 20 },
 });

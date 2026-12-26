@@ -62,8 +62,20 @@ export default function CadastroFarinhaScreen() {
   return (
     <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: editando ? 'Editar Farinha' : 'Nova Farinha' }} />
-      <FormField label="Nome da Farinha *" value={nome} onChangeText={setNome} placeholder="Ex: Manitoba Tipo 00" erro={erros.nome} />
-      <FormField label="Marca / Moinho *" value={marca} onChangeText={setMarca} placeholder="Ex: Dalla Giovanna" erro={erros.marca} />
+      <FormField
+        label="Nome da Farinha *"
+        value={nome}
+        onChangeText={setNome}
+        placeholder="Ex: Manitoba Tipo 00"
+        erro={erros.nome}
+      />
+      <FormField
+        label="Marca / Moinho *"
+        value={marca}
+        onChangeText={setMarca}
+        placeholder="Ex: Dalla Giovanna"
+        erro={erros.marca}
+      />
       <FormField
         label="Proteína (%) *"
         dica="Entre 5% e 20%. Farinhas de pão costumam ter de 11% a 14%."
