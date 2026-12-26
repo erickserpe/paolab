@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { COLORS, FONTS } from '../../src/constants/theme';
 import { Experimento, Farinha } from '../../src/types/bread';
 import { deleteExperimento, getExperimentoById, getFarinhaById } from '../../src/services/db';
 import { ClimaCard } from '../../components/ClimaCard';
@@ -9,9 +8,12 @@ import { StatCard } from '../../components/StatCard';
 import { Estrelas } from '../../components/Estrelas';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { ConfirmarModal } from '../../components/ConfirmarModal';
+import { criarEstilos, useTema } from '../../src/theme';
 
 // Tela de detalhes — rota dinâmica /experimento/[id], aberta a partir das listas.
 export default function DetalhesExperimentoScreen() {
+  const t = useTema();
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [experimento, setExperimento] = useState<Experimento | null>(null);
   const [farinha, setFarinha] = useState<Farinha | null>(null);
@@ -40,7 +42,7 @@ export default function DetalhesExperimentoScreen() {
   if (carregando) {
     return (
       <View style={styles.centro}>
-        <ActivityIndicator color={COLORS.buttonPrimary} size="large" />
+        <ActivityIndicator color={t.cores.primaria} size="large" />
       </View>
     );
   }
@@ -115,6 +117,7 @@ export default function DetalhesExperimentoScreen() {
 }
 
 function LinhaNota({ rotulo, nota }: { rotulo: string; nota: number }) {
+  const styles = useStyles();
   return (
     <View style={styles.linhaNota}>
       <Text style={styles.rotuloNota}>{rotulo}</Text>
@@ -123,26 +126,26 @@ function LinhaNota({ rotulo, nota }: { rotulo: string; nota: number }) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background, padding: 16 },
-  centro: { flex: 1, backgroundColor: COLORS.background, justifyContent: 'center', alignItems: 'center' },
-  vazio: { color: COLORS.accentSecondary, fontSize: 16 },
-  categoria: { fontSize: 12, fontWeight: 'bold', color: COLORS.accentSecondary, textTransform: 'uppercase' },
-  titulo: { fontSize: 30, fontFamily: FONTS.tituloForte, color: COLORS.textPrimary, marginVertical: 4 },
-  subtitulo: { fontSize: 14, color: COLORS.accentSecondary, marginBottom: 16 },
+const useStyles = criarEstilos((t) => ({
+  container: { flex: 1, backgroundColor: t.cores.fundo, padding: 16 },
+  centro: { flex: 1, backgroundColor: t.cores.fundo, justifyContent: 'center', alignItems: 'center' },
+  vazio: { color: t.cores.textoSuave, fontSize: 16 },
+  categoria: { fontSize: 12, fontWeight: 'bold', color: t.cores.textoSuave, textTransform: 'uppercase' },
+  titulo: { fontSize: 30, fontFamily: t.fontes.tituloForte, color: t.cores.texto, marginVertical: 4 },
+  subtitulo: { fontSize: 14, color: t.cores.textoSuave, marginBottom: 16 },
   linha: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  secao: { fontSize: 22, fontFamily: FONTS.titulo, color: COLORS.textPrimary, marginBottom: 12, marginTop: 8 },
+  secao: { fontSize: 22, fontFamily: t.fontes.titulo, color: t.cores.texto, marginBottom: 12, marginTop: 8 },
   avaliacao: {
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
     padding: 16,
     gap: 10,
     marginBottom: 12,
   },
   linhaNota: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  rotuloNota: { fontSize: 15, color: COLORS.textPrimary, fontWeight: '600' },
-  observacoes: { fontSize: 15, color: COLORS.textPrimary, lineHeight: 22 },
+  rotuloNota: { fontSize: 15, color: t.cores.texto, fontWeight: '600' },
+  observacoes: { fontSize: 15, color: t.cores.texto, lineHeight: 22 },
   acoes: { gap: 10, marginTop: 24, marginBottom: 48 },
-});
+}));

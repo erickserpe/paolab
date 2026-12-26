@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { COLORS, FONTS } from '../src/constants/theme';
+import { Text, View } from 'react-native';
+import { criarEstilos } from '../src/theme';
 
 type StatCardProps = {
   valor: string | number;
@@ -9,6 +9,7 @@ type StatCardProps = {
 
 // Cartão simples de métrica (valor grande + legenda). Reutilizado no Painel e nos Detalhes.
 export function StatCard({ valor, rotulo }: StatCardProps) {
+  const styles = useStyles();
   return (
     <View style={styles.card}>
       <Text style={styles.valor}>{valor}</Text>
@@ -17,16 +18,16 @@ export function StatCard({ valor, rotulo }: StatCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   card: {
     flex: 1,
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     padding: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
     alignItems: 'center',
   },
-  valor: { fontSize: 24, fontFamily: FONTS.monoForte, color: COLORS.buttonPrimary },
-  rotulo: { fontSize: 12, color: COLORS.accentSecondary, marginTop: 4, textAlign: 'center' },
-});
+  valor: { fontSize: 24, fontFamily: t.fontes.monoForte, color: t.cores.primaria },
+  rotulo: { fontSize: 12, color: t.cores.textoSuave, marginTop: 4, textAlign: 'center' },
+}));

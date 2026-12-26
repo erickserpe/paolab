@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../src/constants/theme';
 import { ClimaData } from '../src/types/bread';
+import { criarEstilos, useTema } from '../src/theme';
 
 type ClimaCardProps = {
   titulo?: string;
@@ -11,10 +11,12 @@ type ClimaCardProps = {
 
 // Mostra temperatura e umidade; exibe um aviso quando o clima não está disponível.
 export function ClimaCard({ titulo = 'Ambiente Atual', clima }: ClimaCardProps) {
+  const t = useTema();
+  const styles = useStyles();
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Ionicons name="partly-sunny-outline" size={20} color="#FFF" />
+        <Ionicons name="partly-sunny-outline" size={20} color={t.cores.textoSobreClima} />
         <Text style={styles.titulo}>{titulo}</Text>
       </View>
 
@@ -30,12 +32,12 @@ export function ClimaCard({ titulo = 'Ambiente Atual', clima }: ClimaCardProps) 
   );
 }
 
-const styles = StyleSheet.create({
-  card: { backgroundColor: COLORS.weather, borderRadius: 12, padding: 16, marginBottom: 20 },
+const useStyles = criarEstilos((t) => ({
+  card: { backgroundColor: t.cores.clima, borderRadius: 12, padding: 16, marginBottom: 20 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-  titulo: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
+  titulo: { color: t.cores.textoSobreClima, fontWeight: 'bold', fontSize: 16 },
   conteudo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  temperatura: { color: '#FFF', fontSize: 32, fontFamily: FONTS.monoForte },
-  umidade: { color: '#E0F2F1', fontSize: 14, fontFamily: FONTS.mono },
-  indisponivel: { color: '#E0F2F1', fontStyle: 'italic' },
-});
+  temperatura: { color: t.cores.textoSobreClima, fontSize: 32, fontFamily: t.fontes.monoForte },
+  umidade: { color: t.cores.textoSobreClima, opacity: 0.85, fontSize: 14, fontFamily: t.fontes.mono },
+  indisponivel: { color: t.cores.textoSobreClima, opacity: 0.85, fontStyle: 'italic' },
+}));

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { COLORS, FONTS } from '../src/constants/theme';
 import { CategoriaPao, ClimaData, ExperimentoInput, Farinha } from '../src/types/bread';
 import { getFarinhas } from '../src/services/db';
 import { fetchClimaAtual } from '../src/services/weather';
@@ -11,6 +10,7 @@ import { BotaoPrimario } from './BotaoPrimario';
 import { ChipSelect } from './ChipSelect';
 import { ClimaCard } from './ClimaCard';
 import { Estrelas } from './Estrelas';
+import { criarEstilos, useTema } from '../src/theme';
 
 const CATEGORIAS: CategoriaPao[] = ['Sourdough', 'Ciabatta', 'Baguette', 'Focaccia', 'Brioche', 'Outro'];
 
@@ -27,6 +27,8 @@ type ExperimentoFormProps = {
 
 // Formulário completo de uma fornada, usado tanto em "Novo Pão" quanto em "Editar Fornada".
 export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFormProps) {
+  const t = useTema();
+  const styles = useStyles();
   const [nome, setNome] = useState(inicial?.nome ?? '');
   const [categoria, setCategoria] = useState<CategoriaPao>(inicial?.categoria ?? 'Sourdough');
   const [farinhaId, setFarinhaId] = useState<number | null>(inicial?.farinha_id ?? null);
@@ -226,8 +228,8 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
         <Switch
           value={favorito}
           onValueChange={setFavorito}
-          trackColor={{ true: COLORS.buttonPrimary, false: COLORS.border }}
-          thumbColor="#FFF"
+          trackColor={{ true: t.cores.primaria, false: t.cores.borda }}
+          thumbColor={t.cores.superficie}
         />
       </View>
 
@@ -239,6 +241,7 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
 }
 
 function LinhaNota({ rotulo, nota, onChange }: { rotulo: string; nota: number; onChange: (n: number) => void }) {
+  const styles = useStyles();
   return (
     <View style={styles.linhaNota}>
       <Text style={styles.rotuloNota}>{rotulo}</Text>
@@ -247,33 +250,33 @@ function LinhaNota({ rotulo, nota, onChange }: { rotulo: string; nota: number; o
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background, padding: 16 },
-  climaCarregando: { backgroundColor: COLORS.weatherLight, borderRadius: 12, padding: 16, marginBottom: 20 },
-  climaCarregandoTexto: { color: COLORS.weather, fontStyle: 'italic' },
-  secao: { fontSize: 14, fontWeight: 'bold', color: COLORS.textPrimary, marginTop: 16, marginBottom: 6 },
-  secaoTopo: { marginTop: 24, fontSize: 20, fontFamily: FONTS.titulo, fontWeight: 'normal' },
+const useStyles = criarEstilos((t) => ({
+  container: { flex: 1, backgroundColor: t.cores.fundo, padding: 16 },
+  climaCarregando: { backgroundColor: t.cores.climaSuave, borderRadius: 12, padding: 16, marginBottom: 20 },
+  climaCarregandoTexto: { color: t.cores.clima, fontStyle: 'italic' },
+  secao: { fontSize: 14, fontWeight: 'bold', color: t.cores.texto, marginTop: 16, marginBottom: 6 },
+  secaoTopo: { marginTop: 24, fontSize: 20, fontFamily: t.fontes.titulo, fontWeight: 'normal' },
   secaoLinha: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
-  link: { color: COLORS.accentSecondary, textDecorationLine: 'underline', marginBottom: 6 },
-  aviso: { color: COLORS.accentSecondary, fontStyle: 'italic' },
-  erro: { color: COLORS.danger, fontSize: 13, marginTop: 4 },
+  link: { color: t.cores.textoSuave, textDecorationLine: 'underline', marginBottom: 6 },
+  aviso: { color: t.cores.textoSuave, fontStyle: 'italic' },
+  erro: { color: t.cores.perigo, fontSize: 13, marginTop: 4 },
   duasColunas: { flexDirection: 'row', gap: 12 },
   coluna: { flex: 1 },
   cartao: {
-    backgroundColor: COLORS.cardBackground,
+    backgroundColor: t.cores.superficie,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: t.cores.borda,
     padding: 16,
     gap: 12,
   },
-  cartaoErro: { borderColor: COLORS.danger, borderWidth: 1.5 },
+  cartaoErro: { borderColor: t.cores.perigo, borderWidth: 1.5 },
   linhaNota: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  rotuloNota: { fontSize: 16, color: COLORS.textPrimary, fontWeight: '600' },
+  rotuloNota: { fontSize: 16, color: t.cores.texto, fontWeight: '600' },
   areaTexto: { height: 90, textAlignVertical: 'top' },
   favorito: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   favoritoTexto: { flex: 1 },
-  favoritoTitulo: { fontSize: 15, fontWeight: 'bold', color: COLORS.textPrimary },
-  favoritoDica: { fontSize: 13, color: COLORS.accentSecondary },
+  favoritoTitulo: { fontSize: 15, fontWeight: 'bold', color: t.cores.texto },
+  favoritoDica: { fontSize: 13, color: t.cores.textoSuave },
   acao: { marginTop: 24, marginBottom: 48 },
-});
+}));

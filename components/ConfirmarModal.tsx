@@ -1,8 +1,8 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../src/constants/theme';
 import { BotaoPrimario } from './BotaoPrimario';
+import { criarEstilos, useTema } from '../src/theme';
 
 type ConfirmarModalProps = {
   visivel: boolean;
@@ -24,13 +24,15 @@ export function ConfirmarModal({
   onConfirmar,
   onCancelar,
 }: ConfirmarModalProps) {
+  const t = useTema();
+  const styles = useStyles();
   return (
     <Modal visible={visivel} transparent animationType="slide" onRequestClose={onCancelar}>
       <Pressable style={styles.fundo} onPress={onCancelar}>
         <Pressable style={styles.folha} onPress={() => {}}>
           <View style={styles.alca} />
           <View style={styles.icone}>
-            <Ionicons name="trash-outline" size={26} color={COLORS.danger} />
+            <Ionicons name="trash-outline" size={26} color={t.cores.perigo} />
           </View>
           <Text style={styles.titulo}>{titulo}</Text>
           <Text style={styles.mensagem}>{mensagem}</Text>
@@ -44,27 +46,27 @@ export function ConfirmarModal({
   );
 }
 
-const styles = StyleSheet.create({
-  fundo: { flex: 1, backgroundColor: 'rgba(59, 36, 22, 0.45)', justifyContent: 'flex-end' },
+const useStyles = criarEstilos((t) => ({
+  fundo: { flex: 1, backgroundColor: t.cores.sombra, justifyContent: 'flex-end' },
   folha: {
-    backgroundColor: COLORS.background,
+    backgroundColor: t.cores.fundo,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 24,
     paddingBottom: 36,
     alignItems: 'center',
   },
-  alca: { width: 40, height: 4, borderRadius: 2, backgroundColor: COLORS.border, marginBottom: 16 },
+  alca: { width: 40, height: 4, borderRadius: 2, backgroundColor: t.cores.borda, marginBottom: 16 },
   icone: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: COLORS.dangerLight,
+    backgroundColor: t.cores.perigoSuave,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
-  titulo: { fontSize: 24, fontFamily: FONTS.titulo, color: COLORS.textPrimary, textAlign: 'center' },
-  mensagem: { fontSize: 15, color: COLORS.textPrimary, textAlign: 'center', marginTop: 8, lineHeight: 21 },
+  titulo: { fontSize: 24, fontFamily: t.fontes.titulo, color: t.cores.texto, textAlign: 'center' },
+  mensagem: { fontSize: 15, color: t.cores.texto, textAlign: 'center', marginTop: 8, lineHeight: 21 },
   botoes: { alignSelf: 'stretch', gap: 10, marginTop: 20 },
-});
+}));

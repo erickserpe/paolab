@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { COLORS } from '../../src/constants/theme';
 import { addFarinha, getFarinhaById, updateFarinha } from '../../src/services/db';
 import { lerNumero, validarFaixa } from '../../src/utils/validacao';
 import { FormField } from '../../components/FormField';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
+import { criarEstilos } from '../../src/theme';
 
 type Erros = { nome?: string; marca?: string; proteina?: string };
 
 // Cadastro e edição de farinha. Sem `id` na rota = nova farinha; com `id` = edição.
 export default function CadastroFarinhaScreen() {
+  const styles = useStyles();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const editando = Boolean(id);
 
@@ -102,8 +103,8 @@ export default function CadastroFarinhaScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background, padding: 16 },
+const useStyles = criarEstilos((t) => ({
+  container: { flex: 1, backgroundColor: t.cores.fundo, padding: 16 },
   areaTexto: { height: 80, textAlignVertical: 'top' },
   acoes: { gap: 10, marginTop: 20, marginBottom: 40 },
-});
+}));

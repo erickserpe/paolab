@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../src/constants/theme';
+import { criarEstilos, useTema } from '../src/theme';
 
 type EstrelasProps = {
   nota: number;
@@ -13,11 +13,13 @@ type EstrelasProps = {
 // Exibe a nota como estrelas preenchidas/vazias (ex.: 4 de 5).
 // Com `onChange`, vira um campo: tocar na estrela N define a nota N.
 export function Estrelas({ nota, total = 5, tamanho = 16, onChange }: EstrelasProps) {
+  const t = useTema();
+  const styles = useStyles();
   return (
     <View style={styles.linha}>
       {Array.from({ length: total }, (_, i) => {
         const estrela = (
-          <Ionicons key={i} name={i < nota ? 'star' : 'star-outline'} size={tamanho} color={COLORS.starRating} />
+          <Ionicons key={i} name={i < nota ? 'star' : 'star-outline'} size={tamanho} color={t.cores.estrela} />
         );
         if (!onChange) return estrela;
         return (
@@ -30,6 +32,6 @@ export function Estrelas({ nota, total = 5, tamanho = 16, onChange }: EstrelasPr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = criarEstilos((t) => ({
   linha: { flexDirection: 'row', gap: 2 },
-});
+}));
