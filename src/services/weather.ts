@@ -1,8 +1,8 @@
-import { ClimaData } from '../types/bread';
+import { Clima } from '../types/dominio';
 
 // Busca temperatura e umidade relativa do momento atual (Open-Meteo, sem chave de API).
 // Retorna null quando a API falha ou demora mais de 5s — a tela mostra o aviso de clima indisponível.
-export async function fetchClimaAtual(lat: number = -25.87, lon: number = -50.38): Promise<ClimaData | null> {
+export async function fetchClimaAtual(lat: number = -25.87, lon: number = -50.38): Promise<Clima | null> {
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);

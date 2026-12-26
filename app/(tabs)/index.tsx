@@ -2,26 +2,26 @@ import React, { useCallback, useState } from 'react';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { fetchClimaAtual } from '../../src/services/weather';
-import { getExperimentos } from '../../src/services/db';
-import { ClimaData, Experimento } from '../../src/types/bread';
+import { listarFornadas } from '../../src/db/repos/fornadas';
+import { Clima, Fornada } from '../../src/types/dominio';
 import { ClimaCard } from '../../components/ClimaCard';
 import { StatCard } from '../../components/StatCard';
-import { ExperimentoCard } from '../../components/ExperimentoCard';
+import { FornadaCard } from '../../components/FornadaCard';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { criarEstilos } from '../../src/theme';
 
 // Tela 1 — Painel: clima da bancada, estatísticas e as fornadas mais recentes.
 export default function PainelScreen() {
   const styles = useStyles();
-  const [clima, setClima] = useState<ClimaData | null>(null);
-  const [experimentos, setExperimentos] = useState<Experimento[]>([]);
+  const [clima, setClima] = useState<Clima | null>(null);
+  const [fornadas, setFornadas] = useState<Fornada[]>([]);
   const [atualizando, setAtualizando] = useState(false);
 
   const carregarDados = async () => {
     setAtualizando(true);
-    const [climaData, expsData] = await Promise.all([fetchClimaAtual(), getExperimentos()]);
+    const [climaData, fornadasData] = await Promise.all([fetchClimaAtual(), listarFornadas()]);
     setClima(climaData);
-    setExperimentos(expsData);
+    setFornadas(fornadasData);
     setAtualizando(false);
   };
 
@@ -32,17 +32,13 @@ export default function PainelScreen() {
     }, []),
   );
 
-  const total = experimentos.length;
-  const notaMedia =
-    total > 0 ? (experimentos.reduce((soma, e) => soma + e.avaliacao.geral, 0) / total).toFixed(1) : '0.0';
+  const total = fornadas.length;
+  const notaMedia = total > 0 ? (fornadas.reduce((soma, e) => soma + e.avaliacao.geral, 0) / total).toFixed(1) : '0.0';
 
   // Favorito mais bem avaliado (empate: o mais recente, que já vem primeiro na lista)
-  const destaque = experimentos
+  const destaque = fornadas
     .filter((e) => e.favorito)
-    .reduce<Experimento | null>(
-      (melhor, e) => (!melhor || e.avaliacao.geral > melhor.avaliacao.geral ? e : melhor),
-      null,
-    );
+    .reduce<Fornada | null>((melhor, e) => (!melhor || e.avaliacao.geral > melhor.avaliacao.geral ? e : melhor), null);
 
   return (
     <ScrollView
@@ -59,14 +55,14 @@ export default function PainelScreen() {
 
       {destaque ? (
         <>
-          <Text style={styles.secao}>Experimento em Destaque</Text>
-          <ExperimentoCard experimento={destaque} onPress={() => router.push(`/experimento/${destaque.id}`)} />
+          <Text style={styles.secao}>Fornada em Destaque</Text>
+          <FornadaCard fornada={destaque} onPress={() => router.push(`/fornada/${destaque.id}`)} />
         </>
       ) : null}
 
       <Text style={styles.secao}>Fornadas Recentes</Text>
-      {experimentos.slice(0, 3).map((exp) => (
-        <ExperimentoCard key={exp.id} experimento={exp} onPress={() => router.push(`/experimento/${exp.id}`)} />
+      {fornadas.slice(0, 3).map((exp) => (
+        <FornadaCard key={exp.id} fornada={exp} onPress={() => router.push(`/fornada/${exp.id}`)} />
       ))}
 
       <View style={styles.acao}>

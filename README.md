@@ -30,7 +30,7 @@ O roteiro completo, em fases, está no [plano da versão 2](docs/plano-v2.md).
 
 - [Expo](https://expo.dev) e React Native, com [Expo Router](https://docs.expo.dev/router/introduction/)
 - TypeScript
-- SQLite local com `expo-sqlite`
+- SQLite local com `expo-sqlite` e [Drizzle ORM](https://orm.drizzle.team)
 - Clima pela API [Open-Meteo](https://open-meteo.com)
 - Builds com EAS Build
 
@@ -44,6 +44,15 @@ npx expo start
 ```
 
 Leia o QR code com o Expo Go ou pressione `a` para abrir no emulador Android.
+
+Outros comandos:
+
+```bash
+npm run lint         # padrão de código
+npm run typecheck    # tipos do TypeScript
+npm test             # testes
+npm run db:generate  # gera uma migração depois de mudar src/db/schema.ts
+```
 
 ## Como gerar o APK
 
@@ -60,10 +69,12 @@ O perfil `preview` do `eas.json` gera um `.apk` instalável. Os APKs publicados 
 ```
 app/            telas e rotas (Expo Router)
 components/     componentes reutilizáveis
-src/constants/  tema (cores e fontes)
-src/services/   banco local (SQLite) e API de clima
+src/theme/      design system: cores (claro e escuro), fontes e espaçamentos
+src/db/         banco local: esquema, repositórios e importação da v1
+drizzle/        migrações do banco (geradas com npm run db:generate)
+src/services/   API de clima
 src/types/      tipos do domínio
-src/mocks/      dados de exemplo
+src/mocks/      dados de exemplo (só em desenvolvimento)
 docs/           plano da versão 2 e protótipos
 ```
 

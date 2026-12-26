@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Farinha } from '../src/types/bread';
+import { Farinha } from '../src/types/dominio';
 import { criarEstilos, useTema } from '../src/theme';
 
 type FarinhaCardProps = {
@@ -28,7 +28,7 @@ export function FarinhaCard({ farinha, totalFornadas, onPress, onExcluir }: Fari
       <Text style={styles.nome}>{farinha.nome}</Text>
       <View style={styles.linha}>
         <View style={styles.selo}>
-          <Text style={styles.seloTexto}>{farinha.proteina_pct}% proteína</Text>
+          <Text style={styles.seloTexto}>{farinha.proteinaPct}% proteína</Text>
         </View>
         {totalFornadas !== undefined ? (
           <Text style={styles.uso}>

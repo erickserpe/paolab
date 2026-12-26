@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { Experimento, Farinha } from '../../src/types/bread';
-import { deleteExperimento, getExperimentoById, getFarinhaById } from '../../src/services/db';
+import { Fornada } from '../../src/types/dominio';
+import { excluirFornada, obterFornada } from '../../src/db/repos/fornadas';
 import { ClimaCard } from '../../components/ClimaCard';
 import { StatCard } from '../../components/StatCard';
 import { Estrelas } from '../../components/Estrelas';
@@ -10,13 +10,12 @@ import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { ConfirmarModal } from '../../components/ConfirmarModal';
 import { criarEstilos, useTema } from '../../src/theme';
 
-// Tela de detalhes — rota dinâmica /experimento/[id], aberta a partir das listas.
-export default function DetalhesExperimentoScreen() {
+// Tela de detalhes — rota dinâmica /fornada/[id], aberta a partir das listas.
+export default function FichaFornadaScreen() {
   const t = useTema();
   const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [experimento, setExperimento] = useState<Experimento | null>(null);
-  const [farinha, setFarinha] = useState<Farinha | null>(null);
+  const [fornada, setFornada] = useState<Fornada | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [confirmarExclusao, setConfirmarExclusao] = useState(false);
 
@@ -24,9 +23,8 @@ export default function DetalhesExperimentoScreen() {
   useFocusEffect(
     useCallback(() => {
       const carregar = async () => {
-        const exp = await getExperimentoById(Number(id));
-        setExperimento(exp);
-        setFarinha(exp ? await getFarinhaById(exp.farinha_id) : null);
+        const exp = await obterFornada(id);
+        setFornada(exp);
         setCarregando(false);
       };
       carregar();
@@ -35,7 +33,7 @@ export default function DetalhesExperimentoScreen() {
 
   const excluir = async () => {
     setConfirmarExclusao(false);
-    await deleteExperimento(Number(id));
+    await excluirFornada(id);
     router.back();
   };
 
@@ -47,38 +45,38 @@ export default function DetalhesExperimentoScreen() {
     );
   }
 
-  if (!experimento) {
+  if (!fornada) {
     return (
       <View style={styles.centro}>
-        <Text style={styles.vazio}>Experimento não encontrado.</Text>
+        <Text style={styles.vazio}>Fornada não encontrada.</Text>
       </View>
     );
   }
 
-  const { avaliacao } = experimento;
+  const { avaliacao, farinha } = fornada;
 
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.categoria}>
-        {experimento.favorito ? '★ Favorito · ' : ''}
-        {experimento.categoria}
+        {fornada.favorito ? '★ Favorito · ' : ''}
+        {fornada.categoria}
       </Text>
-      <Text style={styles.titulo}>{experimento.nome}</Text>
+      <Text style={styles.titulo}>{fornada.nome}</Text>
       <Text style={styles.subtitulo}>
-        {experimento.data} ·{' '}
-        {farinha ? `${farinha.nome} ${farinha.marca} (${farinha.proteina_pct}% prot.)` : 'Farinha não informada'}
+        {fornada.data} ·{' '}
+        {farinha ? `${farinha.nome} ${farinha.marca} (${farinha.proteinaPct}% prot.)` : 'Farinha não informada'}
       </Text>
 
       <View style={styles.linha}>
-        <StatCard valor={`${experimento.hidratacao_pct}%`} rotulo="Hidratação" />
-        <StatCard valor={`${experimento.fermentacao_horas}h`} rotulo="Fermentação" />
+        <StatCard valor={`${fornada.hidratacaoPct}%`} rotulo="Hidratação" />
+        <StatCard valor={`${fornada.fermentacaoHoras}h`} rotulo="Fermentação" />
       </View>
       <View style={styles.linha}>
-        <StatCard valor={`${experimento.farinha_g}g`} rotulo="Farinha" />
-        <StatCard valor={`${experimento.inoculacao_levain_pct}%`} rotulo="Levain" />
+        <StatCard valor={`${fornada.farinhaG}g`} rotulo="Farinha" />
+        <StatCard valor={`${fornada.levainPct}%`} rotulo="Levain" />
       </View>
 
-      <ClimaCard titulo="Clima da Bancada" clima={experimento.clima ?? null} />
+      <ClimaCard titulo="Clima da Bancada" clima={fornada.clima ?? null} />
 
       <Text style={styles.secao}>Avaliação Sensorial</Text>
       <View style={styles.avaliacao}>
@@ -87,10 +85,10 @@ export default function DetalhesExperimentoScreen() {
         <LinhaNota rotulo="Crosta" nota={avaliacao.crosta} />
       </View>
 
-      {experimento.observacoes ? (
+      {fornada.observacoes ? (
         <>
           <Text style={styles.secao}>Notas de Bancada</Text>
-          <Text style={styles.observacoes}>{experimento.observacoes}</Text>
+          <Text style={styles.observacoes}>{fornada.observacoes}</Text>
         </>
       ) : null}
 
@@ -98,16 +96,16 @@ export default function DetalhesExperimentoScreen() {
         <BotaoPrimario
           titulo="Editar Registro"
           variante="secundario"
-          onPress={() => router.push(`/experimento/editar/${experimento.id}`)}
+          onPress={() => router.push(`/fornada/editar/${fornada.id}`)}
         />
-        <BotaoPrimario titulo="Excluir Experimento" variante="perigo" onPress={() => setConfirmarExclusao(true)} />
+        <BotaoPrimario titulo="Excluir Fornada" variante="perigo" onPress={() => setConfirmarExclusao(true)} />
       </View>
 
       <ConfirmarModal
         visivel={confirmarExclusao}
-        titulo={`Excluir "${experimento.nome}"?`}
+        titulo={`Excluir "${fornada.nome}"?`}
         mensagem="O registro de hidratação, fermentação, clima e avaliação sensorial será apagado do diário. Essa ação não pode ser desfeita."
-        textoConfirmar="Excluir Experimento"
+        textoConfirmar="Excluir Fornada"
         textoCancelar="Cancelar e Manter Fornada"
         onConfirmar={excluir}
         onCancelar={() => setConfirmarExclusao(false)}

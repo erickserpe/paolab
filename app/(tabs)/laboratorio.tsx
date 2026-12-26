@@ -2,9 +2,9 @@ import React, { useCallback, useState } from 'react';
 import { FlatList, Text, TextInput, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { CategoriaPao, Experimento } from '../../src/types/bread';
-import { getExperimentos, toggleFavorito } from '../../src/services/db';
-import { ExperimentoCard } from '../../components/ExperimentoCard';
+import { CategoriaPao, Fornada } from '../../src/types/dominio';
+import { alternarFavorito, listarFornadas } from '../../src/db/repos/fornadas';
+import { FornadaCard } from '../../components/FornadaCard';
 import { ChipSelect } from '../../components/ChipSelect';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { criarEstilos, useTema } from '../../src/theme';
@@ -15,12 +15,12 @@ type Filtro = 'Todos' | 'Favoritos' | CategoriaPao;
 export default function LaboratorioScreen() {
   const t = useTema();
   const styles = useStyles();
-  const [experimentos, setExperimentos] = useState<Experimento[]>([]);
+  const [fornadas, setFornadas] = useState<Fornada[]>([]);
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<Filtro>('Todos');
 
   const carregarHistorico = async () => {
-    setExperimentos(await getExperimentos());
+    setFornadas(await listarFornadas());
   };
 
   useFocusEffect(
@@ -29,30 +29,30 @@ export default function LaboratorioScreen() {
     }, []),
   );
 
-  const handleFavorito = async (item: Experimento) => {
-    await toggleFavorito(item.id, item.favorito);
+  const handleFavorito = async (item: Fornada) => {
+    await alternarFavorito(item.id, item.favorito);
     carregarHistorico();
   };
 
-  if (experimentos.length === 0) {
+  if (fornadas.length === 0) {
     return (
       <View style={[styles.container, styles.vazio]}>
         <Ionicons name="flask-outline" size={48} color={t.cores.textoSuave} />
         <Text style={styles.tituloVazio}>Sua bancada está pronta para o primeiro lote</Text>
         <Text style={styles.textoVazio}>Cada fornada registrada aparece aqui, com hidratação, clima e avaliação.</Text>
         <View style={styles.botaoVazio}>
-          <BotaoPrimario titulo="+ Iniciar Primeiro Experimento" onPress={() => router.navigate('/novo')} />
+          <BotaoPrimario titulo="+ Registrar a Primeira Fornada" onPress={() => router.navigate('/novo')} />
         </View>
       </View>
     );
   }
 
   // Categorias que aparecem no histórico viram filtros, além de "Todos" e "Favoritos"
-  const categorias = Array.from(new Set(experimentos.map((e) => e.categoria)));
+  const categorias = Array.from(new Set(fornadas.map((e) => e.categoria)));
   const opcoesFiltro: Filtro[] = ['Todos', 'Favoritos', ...categorias];
 
   const termo = busca.trim().toLowerCase();
-  const filtrados = experimentos.filter((e) => {
+  const filtrados = fornadas.filter((e) => {
     if (filtro === 'Favoritos' && !e.favorito) return false;
     if (filtro !== 'Todos' && filtro !== 'Favoritos' && e.categoria !== filtro) return false;
     if (!termo) return true;
@@ -69,7 +69,7 @@ export default function LaboratorioScreen() {
         ListHeaderComponent={
           <View style={styles.cabecalho}>
             <Text style={styles.resumo}>
-              {experimentos.length === 1 ? '1 fornada registrada' : `${experimentos.length} fornadas registradas`}
+              {fornadas.length === 1 ? '1 fornada registrada' : `${fornadas.length} fornadas registradas`}
             </Text>
             <View style={styles.busca}>
               <Ionicons name="search" size={18} color={t.cores.textoSuave} />
@@ -86,9 +86,9 @@ export default function LaboratorioScreen() {
                 valor: f,
                 rotulo:
                   f === 'Todos'
-                    ? `Todos (${experimentos.length})`
+                    ? `Todos (${fornadas.length})`
                     : f === 'Favoritos'
-                      ? `★ Favoritos (${experimentos.filter((e) => e.favorito).length})`
+                      ? `★ Favoritos (${fornadas.filter((e) => e.favorito).length})`
                       : f,
               }))}
               selecionado={filtro}
@@ -98,9 +98,9 @@ export default function LaboratorioScreen() {
         }
         ListEmptyComponent={<Text style={styles.semResultado}>Nenhuma fornada encontrada com esse filtro.</Text>}
         renderItem={({ item }) => (
-          <ExperimentoCard
-            experimento={item}
-            onPress={() => router.push(`/experimento/${item.id}`)}
+          <FornadaCard
+            fornada={item}
+            onPress={() => router.push(`/fornada/${item.id}`)}
             onToggleFavorito={() => handleFavorito(item)}
           />
         )}

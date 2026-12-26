@@ -1,25 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ExperimentoInput } from '../../../src/types/bread';
-import { getExperimentoById, updateExperimento } from '../../../src/services/db';
-import { ExperimentoForm } from '../../../components/ExperimentoForm';
+import { FornadaInput } from '../../../src/types/dominio';
+import { atualizarFornada, obterFornada } from '../../../src/db/repos/fornadas';
+import { FornadaForm } from '../../../components/FornadaForm';
 import { criarEstilos, useTema } from '../../../src/theme';
 
 // Edição de uma fornada: carrega o registro e reaproveita o mesmo formulário do cadastro.
-export default function EditarExperimentoScreen() {
+export default function EditarFornadaScreen() {
   const t = useTema();
   const styles = useStyles();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [inicial, setInicial] = useState<ExperimentoInput | null>(null);
+  const [inicial, setInicial] = useState<FornadaInput | null>(null);
 
   useEffect(() => {
-    getExperimentoById(Number(id)).then((exp) => {
+    obterFornada(id).then((exp) => {
       if (!exp) {
         router.back();
         return;
       }
-      const { id: _id, ...dados } = exp;
+      const { id: _id, farinha: _farinha, ...dados } = exp;
       setInicial(dados);
     });
   }, [id]);
@@ -32,12 +32,12 @@ export default function EditarExperimentoScreen() {
     );
   }
 
-  const salvar = async (dados: ExperimentoInput) => {
-    await updateExperimento(Number(id), dados);
+  const salvar = async (dados: FornadaInput) => {
+    await atualizarFornada(id, dados);
     router.back();
   };
 
-  return <ExperimentoForm inicial={inicial} textoBotao="Salvar Alterações" onSalvar={salvar} />;
+  return <FornadaForm inicial={inicial} textoBotao="Salvar Alterações" onSalvar={salvar} />;
 }
 
 const useStyles = criarEstilos((t) => ({

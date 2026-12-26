@@ -1,12 +1,12 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { ClimaData } from '../src/types/bread';
+import { Clima } from '../src/types/dominio';
 import { criarEstilos, useTema } from '../src/theme';
 
 type ClimaCardProps = {
   titulo?: string;
-  clima: ClimaData | null;
+  clima: Clima | null;
 };
 
 // Mostra temperatura e umidade; exibe um aviso quando o clima não está disponível.

@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { CategoriaPao, ClimaData, ExperimentoInput, Farinha } from '../src/types/bread';
-import { getFarinhas } from '../src/services/db';
+import { CATEGORIAS, CategoriaPao, Clima, Farinha, FornadaInput } from '../src/types/dominio';
+import { listarFarinhas } from '../src/db/repos/farinhas';
 import { fetchClimaAtual } from '../src/services/weather';
 import { lerNumero, validarFaixa } from '../src/utils/validacao';
 import { FormField } from './FormField';
@@ -12,36 +12,34 @@ import { ClimaCard } from './ClimaCard';
 import { Estrelas } from './Estrelas';
 import { criarEstilos, useTema } from '../src/theme';
 
-const CATEGORIAS: CategoriaPao[] = ['Sourdough', 'Ciabatta', 'Baguette', 'Focaccia', 'Brioche', 'Outro'];
-
 type Erros = Partial<
   Record<'nome' | 'farinha' | 'farinhaG' | 'hidratacao' | 'fermentacao' | 'levain' | 'avaliacao', string>
 >;
 
-type ExperimentoFormProps = {
+type FornadaFormProps = {
   // Valores de uma fornada já salva (modo edição). Sem isso, o formulário começa vazio e busca o clima atual.
-  inicial?: ExperimentoInput;
+  inicial?: FornadaInput;
   textoBotao: string;
-  onSalvar: (dados: ExperimentoInput) => Promise<void>;
+  onSalvar: (dados: FornadaInput) => Promise<void>;
 };
 
 // Formulário completo de uma fornada, usado tanto em "Novo Pão" quanto em "Editar Fornada".
-export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFormProps) {
+export function FornadaForm({ inicial, textoBotao, onSalvar }: FornadaFormProps) {
   const t = useTema();
   const styles = useStyles();
   const [nome, setNome] = useState(inicial?.nome ?? '');
   const [categoria, setCategoria] = useState<CategoriaPao>(inicial?.categoria ?? 'Sourdough');
-  const [farinhaId, setFarinhaId] = useState<number | null>(inicial?.farinha_id ?? null);
-  const [farinhaG, setFarinhaG] = useState(String(inicial?.farinha_g ?? 500));
-  const [hidratacao, setHidratacao] = useState(String(inicial?.hidratacao_pct ?? 70));
-  const [fermentacao, setFermentacao] = useState(String(inicial?.fermentacao_horas ?? 18));
-  const [levain, setLevain] = useState(String(inicial?.inoculacao_levain_pct ?? 20));
+  const [farinhaId, setFarinhaId] = useState<string | null>(inicial?.farinhaId ?? null);
+  const [farinhaG, setFarinhaG] = useState(String(inicial?.farinhaG ?? 500));
+  const [hidratacao, setHidratacao] = useState(String(inicial?.hidratacaoPct ?? 70));
+  const [fermentacao, setFermentacao] = useState(String(inicial?.fermentacaoHoras ?? 18));
+  const [levain, setLevain] = useState(String(inicial?.levainPct ?? 20));
   const [notaGeral, setNotaGeral] = useState(inicial?.avaliacao.geral ?? 0);
   const [notaMiolo, setNotaMiolo] = useState(inicial?.avaliacao.miolo ?? 0);
   const [notaCrosta, setNotaCrosta] = useState(inicial?.avaliacao.crosta ?? 0);
   const [observacoes, setObservacoes] = useState(inicial?.observacoes ?? '');
   const [favorito, setFavorito] = useState(inicial?.favorito ?? false);
-  const [clima, setClima] = useState<ClimaData | null>(inicial?.clima ?? null);
+  const [clima, setClima] = useState<Clima | null>(inicial?.clima ?? null);
   const [buscandoClima, setBuscandoClima] = useState(!inicial);
 
   const [farinhas, setFarinhas] = useState<Farinha[]>([]);
@@ -51,7 +49,7 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
   // Recarrega as farinhas ao voltar para a tela (ex.: depois de cadastrar uma nova na despensa)
   useFocusEffect(
     useCallback(() => {
-      getFarinhas().then((lista) => {
+      listarFarinhas().then((lista) => {
         setFarinhas(lista);
         if (!inicial && lista.length > 0) setFarinhaId((atual) => atual ?? lista[0].id);
       });
@@ -95,11 +93,11 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
         nome: nome.trim(),
         categoria,
         data: inicial?.data ?? new Date().toISOString().split('T')[0],
-        farinha_id: farinhaId as number,
-        farinha_g: Math.round(lerNumero(farinhaG)),
-        hidratacao_pct: Math.round(lerNumero(hidratacao)),
-        fermentacao_horas: lerNumero(fermentacao),
-        inoculacao_levain_pct: lerNumero(levain),
+        farinhaId,
+        farinhaG: Math.round(lerNumero(farinhaG)),
+        hidratacaoPct: Math.round(lerNumero(hidratacao)),
+        fermentacaoHoras: lerNumero(fermentacao),
+        levainPct: lerNumero(levain),
         clima,
         avaliacao: { geral: notaGeral, miolo: notaMiolo, crosta: notaCrosta },
         observacoes: observacoes.trim(),
@@ -148,7 +146,7 @@ export function ExperimentoForm({ inicial, textoBotao, onSalvar }: ExperimentoFo
       </View>
       {farinhas.length > 0 ? (
         <ChipSelect
-          opcoes={farinhas.map((f) => ({ valor: f.id, rotulo: `${f.nome} · ${f.proteina_pct}%` }))}
+          opcoes={farinhas.map((f) => ({ valor: f.id, rotulo: `${f.nome} · ${f.proteinaPct}%` }))}
           selecionado={farinhaId}
           onSelecionar={setFarinhaId}
         />

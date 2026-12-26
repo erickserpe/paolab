@@ -7,6 +7,13 @@ Todas as mudanças que aparecem para quem usa o PaoLab ficam registradas aqui. O
 ### Adicionado
 
 - Base da versão 2: padrão de código, testes automáticos e verificação em todo pull request
+- Tema escuro, que acompanha o tema do celular
+- Banco de dados novo, preparado para backup na nuvem no futuro
+
+### Alterado
+
+- "Experimento" passa a se chamar "fornada" em todo o app
+- Os dados da versão 1 são copiados automaticamente para o banco novo na primeira abertura
 
 ## [1.0.0] - 2026-12-04
 
