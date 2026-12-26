@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, ScrollView, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { addFarinha, getFarinhaById, updateFarinha } from '../../src/services/db';
+import { atualizarFarinha, criarFarinha, obterFarinha } from '../../src/db/repos/farinhas';
 import { lerNumero, validarFaixa } from '../../src/utils/validacao';
 import { FormField } from '../../components/FormField';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
@@ -23,11 +23,11 @@ export default function CadastroFarinhaScreen() {
 
   useEffect(() => {
     if (!id) return;
-    getFarinhaById(Number(id)).then((f) => {
+    obterFarinha(id).then((f) => {
       if (!f) return;
       setNome(f.nome);
       setMarca(f.marca);
-      setProteina(String(f.proteina_pct));
+      setProteina(String(f.proteinaPct));
       setObservacoes(f.observacoes ?? '');
     });
   }, [id]);
@@ -48,12 +48,12 @@ export default function CadastroFarinhaScreen() {
     const dados = {
       nome: nome.trim(),
       marca: marca.trim(),
-      proteina_pct: lerNumero(proteina),
+      proteinaPct: lerNumero(proteina),
       observacoes: observacoes.trim() || null,
     };
     try {
-      if (editando) await updateFarinha(Number(id), dados);
-      else await addFarinha(dados);
+      if (id) await atualizarFarinha(id, dados);
+      else await criarFarinha(dados);
       router.back();
     } catch {
       Alert.alert('Erro', 'Não foi possível salvar a farinha.');

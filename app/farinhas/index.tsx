@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { Alert, FlatList, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { deleteFarinha, FarinhaComUso, getFarinhas } from '../../src/services/db';
+import { excluirFarinha, listarFarinhas } from '../../src/db/repos/farinhas';
+import { FarinhaComUso } from '../../src/types/dominio';
 import { FarinhaCard } from '../../components/FarinhaCard';
 import { BotaoPrimario } from '../../components/BotaoPrimario';
 import { ConfirmarModal } from '../../components/ConfirmarModal';
@@ -13,7 +14,7 @@ export default function ListaFarinhasScreen() {
   const [farinhas, setFarinhas] = useState<FarinhaComUso[]>([]);
   const [paraExcluir, setParaExcluir] = useState<FarinhaComUso | null>(null);
 
-  const carregar = async () => setFarinhas(await getFarinhas());
+  const carregar = async () => setFarinhas(await listarFarinhas());
 
   useFocusEffect(
     useCallback(() => {
@@ -25,7 +26,7 @@ export default function ListaFarinhasScreen() {
     if (!paraExcluir) return;
     const alvo = paraExcluir;
     setParaExcluir(null);
-    const resultado = await deleteFarinha(alvo.id);
+    const resultado = await excluirFarinha(alvo.id);
     if (!resultado.ok) {
       Alert.alert(
         'Farinha em uso',
@@ -51,7 +52,7 @@ export default function ListaFarinhasScreen() {
         renderItem={({ item }) => (
           <FarinhaCard
             farinha={item}
-            totalFornadas={item.total_fornadas}
+            totalFornadas={item.totalFornadas}
             onPress={() => router.push({ pathname: '/farinhas/cadastro', params: { id: item.id } })}
             onExcluir={() => setParaExcluir(item)}
           />
